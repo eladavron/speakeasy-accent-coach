@@ -704,26 +704,49 @@ and the owner's review before the next one starts.
    repetition, and an **accent-drift trend** built from unassisted first-attempt scores (D10).
    Also the opt-in setting **"Automatically play pronunciation before first attempt"** (default off;
    D10).
-2. **Sentences tier:**
+2. **Pronunciation hints, stage 1: sound-level hints.** Turn the Phase 5 "closest sound" hint into
+   concrete advice on *what* to change, e.g. "You said /s/; for /θ/, put your tongue tip between
+   your teeth", or "You dropped the final /t/".
+   - An articulatory feature table for every phone (place, manner, voicing; vowel height,
+     backness, rounding), bundled as data (e.g. derived from PanPhon, MIT).
+   - Hint templates keyed on the feature difference between the expected phone and its closest
+     competitor, plus hand-written overrides for common learner contrasts. Hints belong to the
+     `AccentProfile`, since advice depends on the target accent.
+   - Deletion hints from GOP's deletion candidate.
+   - A confidence gate: a hint is shown only when the competitor clearly beats the expected phone,
+     because a wrong hint is worse than none.
+   - No new models or dependencies; a `tools/` script validates the table and templates.
+3. **Sentences tier:**
    - Text normalization (numbers, abbreviations, homographs).
    - Multi-word alignment with word-level aggregation.
    - Connected-speech and allophone variant rules (flapping, reductions, linking).
-   - Insertion detection.
+   - Insertion detection, which also enables insertion hints ("You added a sound after /k/").
    - Candidate restriction for GOP.
-3. **Passages tier:** Rainbow/Caterpillar/North Wind passages (verify public-domain status),
+4. **Pronunciation hints, stage 2: stress and length hints**, e.g. "Stress the second syllable:
+   re-CORD" or "Make the vowel in *sheep* longer".
+   - A pitch tracker (e.g. YIN) in Dart, reused by the passages tier.
+   - Syllable prominence from loudness, duration, and pitch, compared with CMUdict's lexical stress.
+   - Duration hints comparing the user's aligned phone durations with the aligned reference audio.
+   - Calibration against speechocean762's word-level stress scores.
+5. **Passages tier:** Rainbow/Caterpillar/North Wind passages (verify public-domain status),
    VAD-segmented long-form alignment, F0/duration prosody, and fluency metrics. Feedback drills down
-   from passage to sentence, word, and phone.
-4. OOV G2P on device (g2p_en seq2seq ported to ONNX, or Phonetisaurus). User-captured phrases with
+   from passage to sentence, word, and phone. Adds intonation and rhythm hints (e.g. "Your voice
+   should rise at the end of the question"), built on the stage 2 prosody features.
+6. OOV G2P on device (g2p_en seq2seq ported to ONNX, or Phonetisaurus). User-captured phrases with
    shadowing and waveform/stress comparison.
-5. Optional GOPT scoring engine trained on speechocean762.
-6. Multilingual and accent expansion: new `AccentProfile`s and Epitran-derived lexicons (generated
+7. Optional GOPT scoring engine trained on speechocean762.
+8. Multilingual and accent expansion: new `AccentProfile`s and Epitran-derived lexicons (generated
    offline in `tools/`). ZIPA already covers many languages. XLS-R/MMS is an option.
-7. iOS (respecting the App Store permission) and Web (onnxruntime-web, sherpa WASM).
-8. LLM-generated targeted prompts with G2P QA (local models only, per the principles).
-9. Optional self-hosted local server mode (from the original spec), low priority.
-10. Upstream sherpa-onnx contribution (CTC log-prob API) to remove the separate ORT dependency if
+9. **Pronunciation hints, stage 3: articulation-quality hints**, e.g. "Open your mouth more" or
+   "Less puff of air on the /p/". Needs measurements below the phone level (vowel formants via
+   LPC, aspiration/voice-onset time). Research-heavy and noisier; pursued only once stages 1–2 are
+   reliable.
+10. iOS (respecting the App Store permission) and Web (onnxruntime-web, sherpa WASM).
+11. LLM-generated targeted prompts with G2P QA (local models only, per the principles).
+12. Optional self-hosted local server mode (from the original spec), low priority.
+13. Upstream sherpa-onnx contribution (CTC log-prob API) to remove the separate ORT dependency if
     the ONNX runtime decision chose a workaround.
-11. Store distribution: Google Play (internal → production tracks, Device catalog RAM/SoC
+14. Store distribution: Google Play (internal → production tracks, Device catalog RAM/SoC
     exclusions per the hardware decision), F-Droid (reproducible builds), App Store (capabilities fixed at first
     release, since they can only be relaxed later).
 
@@ -737,6 +760,7 @@ and the owner's review before the next one starts.
 | x86_64 emulator perf/mic quality not representative | Also test on a physical phone through the same Windows ADB server. Keep scoring thresholds configurable. |
 | GOP calibration from Mandarin-L1 data doesn't generalize | Report PCC in the decision log. Thresholds are user-configurable. Revisit with more data or GOPT. |
 | CMUdict lacks GA allophones (flaps, reductions) | Little effect on POC words. Variant rules planned for the sentences tier. |
+| Pronunciation hints that are wrong or misleading | Show a hint only when the closest competitor clearly beats the expected phone (confidence gate); calibrate on speechocean762; prefer no hint over a wrong one. |
 | Low-end devices too slow or low on RAM | §4.7: store filters where possible, runtime storage/RAM checks, latency benchmark, lite voice. The hardware decision records the measured minimums. |
 | Kokoro too slow or large on low-end devices | S3 compares it with Piper. `TtsEngine` is pluggable. Cache synthesized reference audio per word and speed. |
 | Model URLs disappear upstream | sha-pinned `urls[]` list. Add our own GitHub release mirror (licenses permit with attribution) if needed. |
@@ -783,3 +807,4 @@ and the owner's review before the next one starts.
 | Rev | Date | Change |
 |---|---|---|
 | 1 | 2026-12-19 | Initial plan, reviewed and approved by the owner (decisions 1.1–5.2). |
+| 2 | 2026-12-26 | Pronunciation hints added to the post-POC roadmap in three stages (sound-level, stress and length, articulation quality), with intonation hints in the passages tier (decision 1.3; §9 roadmap, §10). |

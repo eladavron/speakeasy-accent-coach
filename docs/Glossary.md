@@ -16,6 +16,8 @@ technology. See also the [implementation plan](./01-Plan.md).
 | Affricate | A consonant that starts as a full stop and releases as a hissing sound, e.g. /tʃ/ in *church* and /dʒ/ in *judge*. |
 | Allophone | One of several ways the same phoneme is actually pronounced, depending on context, without changing a word's meaning. E.g. the /t/ in *top* (with a puff of air) and in *water* (a quick tap) are allophones of /t/. |
 | ARPABET | A phonetic alphabet for American English written in plain ASCII letters, used by CMUdict. E.g. *sheep* = `SH IY1 P`; the digit marks stress. |
+| Articulatory features | How a sound is physically produced: **place** (where in the mouth the airflow is shaped, e.g. lips, teeth, ridge behind the teeth), **manner** (how, e.g. fully stopped, hissing, nasal), and **voicing** (whether the vocal cords vibrate). For vowels: tongue height, tongue backness, and lip rounding. Pronunciation hints are built from the difference in these features between the expected and the produced sound. |
+| Aspiration | A small puff of air after a consonant, e.g. the /p/ in *pin* (aspirated) vs *spin* (not). Measured as **voice-onset time (VOT)**, the delay between the consonant's release and the start of voicing. |
 | Connected speech | How words change when spoken together in natural speech: **linking** (joining words, *an apple* → "a-napple"), **elision** (dropping sounds, *next day* → "nex' day"), **assimilation** (a sound becoming like its neighbor, *ten boys* → "tem boys"), and **reduction** (unstressed vowels weakening to a schwa /ə/, *to* → "tə"). |
 | Contrast | Two sounds that a language treats as different, which learners often confuse, e.g. /i/ vs /ɪ/ (*sheep* vs *ship*). |
 | Diphthong | A vowel that glides between two vowel qualities within one syllable, e.g. /aɪ/ in *my*, /oʊ/ in *go*. |
@@ -46,6 +48,7 @@ technology. See also the [implementation plan](./01-Plan.md).
 |---|---|
 | Acoustic model | A neural network that listens to audio and outputs, for every short slice of time, how likely each speech sound is. |
 | Calibration | Converting raw GOP numbers into meaningful 0–100 scores by fitting them (in this project, with logistic regression) to scores given by human raters. |
+| Closest competitor | For each expected phone, the alternative sound (or deletion) that best explains what the user actually said, computed by GOP. It drives the "closest sound" feedback and pronunciation hints. |
 | CMUdict | The Carnegie Mellon University Pronouncing Dictionary: about 135,000 English words with their pronunciations in ARPABET. |
 | CTC (Connectionist Temporal Classification) | A method that lets a model output a sequence of sounds without being told exactly when each occurs. It uses a special **blank** token for moments between sounds. **CR-CTC** is an improved training variant. |
 | Emissions / log-posteriors | An acoustic model's raw output: for each frame, the (log) probability of every token. |
@@ -53,6 +56,7 @@ technology. See also the [implementation plan](./01-Plan.md).
 | eSpeak | An open-source speech synthesizer whose phonetic symbol set is used by some phone-recognition models. |
 | Filterbank features (fbank, log-mel) | A compact description of each audio frame's frequency content on a scale that mimics human hearing. This is what ZIPA takes as input. *Kaldi-compatible* means computed exactly as the Kaldi toolkit does. |
 | Forced alignment | Given audio and the sounds that should be in it, finding where each sound starts and ends. |
+| Formants (F1, F2) | Resonant frequencies of the vocal tract that distinguish vowels. F1 roughly tracks how open the mouth is and F2 how far forward the tongue is. Usually estimated with **LPC** (linear predictive coding). |
 | Frame / frame step | The short audio slices a model processes (tens of milliseconds each). The frame step is the time between consecutive frames (20 ms for ZIPA). |
 | G2P (grapheme-to-phoneme) | Converting a word's spelling into its pronunciation, by dictionary lookup (CMUdict) or a model for unknown words (g2p_en, Phonetisaurus, Epitran). |
 | GOP (Goodness of Pronunciation) | A per-phone score of how well the audio matches the expected sound compared with alternatives. **LPP** (log posterior probability) is the GOP variant this project uses. **GOPT** is a transformer model that predicts richer scores from GOP features. |
@@ -60,8 +64,10 @@ technology. See also the [implementation plan](./01-Plan.md).
 | Kaldi | A long-established open-source speech recognition toolkit whose feature computation is a de facto standard. |
 | ONNX / ONNX Runtime (ORT) | ONNX is an open file format for machine-learning models. ONNX Runtime is the engine that runs such models on a device. |
 | OOV (out-of-vocabulary) | A word not in the pronunciation dictionary, which needs a model to guess its pronunciation. |
+| PanPhon | An open-source (MIT) table of articulatory features for IPA symbols, a candidate source for the app's feature table. |
 | PCC (Pearson correlation coefficient) | How closely two sets of scores agree, from −1 to 1. Used to compare the app's scores with human ratings. |
 | PCM, 16 kHz mono | Uncompressed digital audio at 16,000 samples per second on a single channel, the standard input format for speech models. |
+| Pitch tracking | Estimating F0 over time from audio. **YIN** is a classic, lightweight pitch-tracking algorithm. |
 | sherpa-onnx | An open-source toolkit that packages speech models (VAD, TTS, recognition) for on-device use, with Flutter bindings. |
 | speechocean762 | An open dataset of 5,000 English utterances by non-native speakers, each scored by human experts per sentence, word, and phone. Used to calibrate and evaluate scoring. |
 | Token | One output unit of an acoustic model. For ZIPA a token is an IPA symbol; one phone may map to one or two tokens. |

@@ -97,6 +97,19 @@ decision, and **why**. The current state of each key decision is summarized in
     without priming it.
   - **Affects:** [Plan §2, D10 (Practice loop order)](./01-Plan.md#2-key-decisions); [Plan §4.6 (Practice loop)](./01-Plan.md#46-practice-loop-poc-and-final-app-ux).
 
+#### 1.3 Pronunciation hints
+- **Date:** 2026-12-26
+- **Origin:** Owner request: give users hints on how to improve their pronunciation (e.g. "put
+  more stress on the second vowel"), placed and staged on the roadmap as the agent sees fit.
+- **Resulting Decisions:**
+  - **Decision:** The app gives concrete pronunciation hints, staged on the post-POC roadmap:
+    sound-level hints right after progress tracking; stress and length hints after the sentences
+    tier; intonation hints with the passages tier; articulation-quality hints later. Hints only
+    appear when the scoring is confident.
+  - **Why:** To help users figure out *what* they're doing wrong and improve their pronunciation
+    with more specific instructions than just "it sounds like this".
+  - **Affects:** [Plan §9, Post-POC roadmap](./01-Plan.md#post-poc-roadmap-keeps-the-final-vision-in-view-each-item-becomes-a-new-phase-in-this-plan-before-work-starts); [Plan §10 (Risks & mitigations)](./01-Plan.md#10-risks--mitigations).
+
 ### 2. Technology & Architecture
 
 #### 2.1 Model delivery
