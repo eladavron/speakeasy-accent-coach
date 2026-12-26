@@ -617,6 +617,15 @@ decision, and **why**. The current state of each key decision is summarized in
     page; a copy in the docs only drifts.
   - **Affects:** [CONTRIBUTING](../CONTRIBUTING.md); [Plan §9, Phase 0](./01-Plan.md#phase-0-repository-bootstrap--documentation-no-app-code).
 
+#### 4.20 Say what each "why" is about
+- **Date:** 2026-12-26
+- **Origin:** Owner request: whenever the agent asks the owner why, say what the "why" is about.
+- **Resulting Decisions:**
+  - **Decision:** Whenever an agent asks the owner why, it says which question the "why" is about.
+  - **Why:** The agent sometimes asks several questions at once, and it isn't always clear which
+    one a "why" refers to.
+  - **Affects:** [Plan §11 (Rules for the implementing agent)](./01-Plan.md#11-rules-for-the-implementing-agent); [Copilot instructions](../.github/copilot-instructions.md). Extends [4.6](#46-always-ask-why).
+
 ### 5. POC
 
 #### 5.1 POC platforms

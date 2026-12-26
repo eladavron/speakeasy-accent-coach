@@ -785,9 +785,9 @@ and the owner's review before the next one starts.
 - Never add debug-only screens, placeholder implementations, commented-out code, or TODO-driven
   stubs. If something unavoidable is temporary, mark it `// TEMPORARY(approved: decision N.M)`,
   document it, and get explicit owner approval first.
-- **Decisions:** whenever you ask the owner to decide something, also ask **why**. Record decisions
-  in `docs/02-Decisions.md` following its [Rules](./02-Decisions.md#rules), and update §2 if a key
-  decision changes.
+- **Decisions:** whenever you ask the owner to decide something, also ask **why**, saying which
+  question each "why" is about. Record decisions in `docs/02-Decisions.md` following its
+  [Rules](./02-Decisions.md#rules), and update §2 if a key decision changes.
 - **Revisions:** each owner-approved set of plan changes gets one revision-history entry (a short
   summary plus the related decision IDs). Corrections of an agent's mistakes or misunderstandings,
   and formatting-only changes, get no entry.
@@ -830,3 +830,4 @@ and the owner's review before the next one starts.
 | 5 | 2026-12-26 | One topic per pull request, squash-merged, with a Conventional Commits title; phase and code work always goes through a pull request, and only small changes are pushed directly (decisions 3.9, 3.10; §11). |
 | 6 | 2026-12-26 | The docs integrity check enforces the decision log's entry format, and agents verify their doc edits against the doc's format (decision 4.18; §7.4, §11). |
 | 7 | 2026-12-26 | The application ID is claimed on Google Play in Phase 2, with the owner's release signing key, created then and shared by every distribution channel. CONTRIBUTING no longer has a checklist of the repository settings, which the plan still specifies (decisions 3.11, 4.19; §9 Phases 0, 2, and 5). |
+| 8 | 2026-12-26 | Whenever an agent asks the owner why, it says which question the "why" is about (decision 4.20; §11). |

@@ -23,8 +23,8 @@ app in `app/`, Python maintainer tooling in `tools/`, docs in `docs/`). Read
   describes intent, not progress: never update it to reflect finished work. Other contributions
   (bug fixes, features) need no plan entry; larger or architectural changes are agreed on in an
   issue first.
-- When asking the owner to decide something, also ask why, and record both in the decision log
-  following its rules.
+- When asking the owner to decide something, also ask why, saying which question each "why" is
+  about, and record both in the decision log following its rules.
 - Every main doc in `docs/` has a table of contents matching its headings. Keep links, anchors,
   and numbering intact and gap-free, and make sure docs render fully on GitHub.
 - After editing a doc, re-read the resulting diff and confirm it follows the doc's format, such as
