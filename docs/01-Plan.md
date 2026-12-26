@@ -601,7 +601,7 @@ and the owner's review before the next one starts.
      `.github/copilot-instructions.md`.
    - SPDX headers / `REUSE.toml`.
    - GitHub Milestones for Phases 0–5.
-   - Repo settings to apply manually (documented): branch protection on `main` with required
+   - Repo settings to apply manually: branch protection on `main` with required
      checks, automatic Copilot code review with required conversation resolution (a ruleset),
      secret scanning, and push protection.
 7. The first commit and push happen **after the owner approves** the Phase 0 files.
@@ -638,16 +638,21 @@ and the owner's review before the next one starts.
    **The application ID `io.github.eladavron.speakeasy_accent_coach` is permanent once published,
    so the owner confirms it.** Remove the template counter code. Pin the Flutter version in the
    pubspec. Set Android minSdk and compileSdk per the S1 findings.
-3. `analysis_options.yaml` (`flutter_lints` + strict casts, inference, and raw types).
-4. Core types and engine interfaces (§4.3), `AccentProfile` + the `en-US-GA` profile, provider
+3. **Claim the application ID on Google Play.** The owner opens a Google Play developer account,
+   creates the release signing keystore, and uploads the first build, signed with it, to the
+   internal testing track, enrolling the keystore as the Play App Signing key. This reserves the
+   application ID, and Google Play, GitHub Releases, and F-Droid builds share one signature, so
+   users can switch between them without reinstalling. The keystore never enters the repository.
+4. `analysis_options.yaml` (`flutter_lints` + strict casts, inference, and raw types).
+5. Core types and engine interfaces (§4.3), `AccentProfile` + the `en-US-GA` profile, provider
    wiring, and the app shell (`ProviderScope`, theme, navigation). Each screen and route is added in
    the phase that implements it, with no placeholder screens. The Phase 2 home screen is the real
    home (active accent profile + navigation hub), which later phases extend.
-5. CI: the `app` job in `ci.yml`. Extend the principles guard with the pub **license allowlist**,
+6. CI: the `app` job in `ci.yml`. Extend the principles guard with the pub **license allowlist**,
    the **proprietary-SDK denylist** (pub + resolved Gradle deps), the **network-import guard**, and
    the **Android permission allowlist** (merged manifest). Add `pub` to Dependabot. Declare
    `android.hardware.microphone` as required, and set ABI filters to arm64-v8a + x86_64.
-6. Tests: interface-level unit tests where logic exists, and an app-shell widget test.
+7. Tests: interface-level unit tests where logic exists, and an app-shell widget test.
 
 ### Phase 3: Audio I/O, VAD, TTS, model management
 1. `core/wav`: PCM16↔Float32 and WAV encode/decode (+ tests).
@@ -700,8 +705,8 @@ and the owner's review before the next one starts.
    recommended specs to the README.
 5. Controller and widget tests. Complete the manual E2E checklist on the AVD and Linux, including
    **offline mode after model install**.
-6. **Release pipeline** (`release.yml`, §7.4). The owner creates the signing keystore and adds it
-   to GitHub secrets. Dry-run via `workflow_dispatch`.
+6. **Release pipeline** (`release.yml`, §7.4). The owner adds the release signing keystore
+   (Phase 2) to GitHub secrets. Dry-run via `workflow_dispatch`.
 7. Update the README (status, screenshots) and the plan revision history. Tag `v0.1.0-poc` after
    the owner's sign-off, which triggers the first GitHub Release.
 
@@ -824,3 +829,4 @@ and the owner's review before the next one starts.
 | 4 | 2026-12-26 | Junk-code detection beyond markers: automatic Copilot code review with required conversation resolution, a junk-code checklist for reviewers, and junk-code lints (decision 3.8; §7.4, §9 Phase 0). |
 | 5 | 2026-12-26 | One topic per pull request, squash-merged, with a Conventional Commits title; phase and code work always goes through a pull request, and only small changes are pushed directly (decisions 3.9, 3.10; §11). |
 | 6 | 2026-12-26 | The docs integrity check enforces the decision log's entry format, and agents verify their doc edits against the doc's format (decision 4.18; §7.4, §11). |
+| 7 | 2026-12-26 | The application ID is claimed on Google Play in Phase 2, with the owner's release signing key, created then and shared by every distribution channel. CONTRIBUTING no longer has a checklist of the repository settings, which the plan still specifies (decisions 3.11, 4.19; §9 Phases 0, 2, and 5). |

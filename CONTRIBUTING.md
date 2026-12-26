@@ -109,23 +109,3 @@ To scan staged changes for secrets before committing, run
   ```
 
 - New dependencies, models, and data must have licenses compatible with GPL-3.0.
-
-## Repository settings (maintainer)
-
-These GitHub settings can't live in the repository, so the maintainer applies them by hand:
-
-1. **Pull requests** (Settings → General): allow only **squash merging**, with the default commit
-   message set to **Pull request title and commit details** (keeps `Co-authored-by:` trailers).
-2. **Branch ruleset on `main`:**
-   - Require a pull request, with squash as the only allowed merge method, and require these
-     status checks to pass: `tools`, `REUSE licensing`, `No junk-code markers`, `Docs integrity`,
-     and `Secrets scan`. Later phases add their own required checks.
-   - Require conversation resolution before merging.
-   - Add the **Repository admin** role to the bypass list, for the maintainer's direct pushes of
-     small changes (see [Commits and pull requests](#commits-and-pull-requests)).
-   - Automatically request Copilot code review, with **Review new pushes** enabled. Copilot
-     follows [`.github/copilot-instructions.md`](.github/copilot-instructions.md). Pull requests
-     from contributors without Copilot access aren't reviewed automatically; the maintainer
-     requests the review manually.
-3. **Secret scanning** and **push protection** (Settings → Advanced Security).
-4. **Dependabot** alerts and security updates.
