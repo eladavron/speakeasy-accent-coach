@@ -281,11 +281,11 @@ decision, and **why**. The current state of each key decision is summarized in
       explicitly dismissed. Copilot's approval doesn't gate merges. The Copilot instructions get a
       concrete junk-code checklist.
     - **Why:** To better enforce the no-junk rule.
-    - **Affects:** [Plan §7.4 (CI/CD & governance automation)](./01-Plan.md#74-cicd--governance-automation-github-actions); [Plan §9, Phase 0](./01-Plan.md#phase-0-repository-bootstrap--documentation-no-app-code); [Copilot instructions](../.github/copilot-instructions.md); [CONTRIBUTING (Repository settings)](../CONTRIBUTING.md#repository-settings-maintainer).
+    - **Affects:** [Plan §7.4 (CI/CD & governance automation)](./01-Plan.md#74-cicd--governance-automation-github-actions); [Plan §9, Phase 0](./01-Plan.md#phase-0-repository-bootstrap--documentation-no-app-code); [Copilot instructions](../.github/copilot-instructions.md); CONTRIBUTING (Repository settings, since removed by [4.19](#419-no-repository-settings-checklist-in-contributing)).
   - Should Copilot re-review every new push?
     - **Decision:** Yes, "Review new pushes" is enabled.
     - **Why:** To better enforce the no-junk rule.
-    - **Affects:** [CONTRIBUTING (Repository settings)](../CONTRIBUTING.md#repository-settings-maintainer).
+    - **Affects:** CONTRIBUTING (Repository settings, since removed by [4.19](#419-no-repository-settings-checklist-in-contributing)).
   - Should deterministic lints also catch mechanically recognizable junk?
     - **Decision:** Yes: ruff's `ERA` (commented-out code) and `T20` (stray `print`) rules in
       `tools/`, and the Dart analyzer's unused-code warnings and `avoid_print` in `app/`.
@@ -308,7 +308,7 @@ decision, and **why**. The current state of each key decision is summarized in
       request are free-form, so review fixes can be plain new commits.
     - **Why:** Squash-and-merge with a single topic per pull request is the least friction: easy
       to review, and easy to fix while in review.
-    - **Affects:** [Plan §11 (Rules for the implementing agent)](./01-Plan.md#11-rules-for-the-implementing-agent); [CONTRIBUTING (Commits and pull requests)](../CONTRIBUTING.md#commits-and-pull-requests); [CONTRIBUTING (Repository settings)](../CONTRIBUTING.md#repository-settings-maintainer); [Copilot instructions](../.github/copilot-instructions.md); [Pull request template](../.github/PULL_REQUEST_TEMPLATE.md).
+    - **Affects:** [Plan §11 (Rules for the implementing agent)](./01-Plan.md#11-rules-for-the-implementing-agent); [CONTRIBUTING (Commits and pull requests)](../CONTRIBUTING.md#commits-and-pull-requests); CONTRIBUTING (Repository settings, since removed by [4.19](#419-no-repository-settings-checklist-in-contributing)); [Copilot instructions](../.github/copilot-instructions.md); [Pull request template](../.github/PULL_REQUEST_TEMPLATE.md).
 
 #### 3.10 Maintainer direct pushes
 - **Date:** 2026-12-26
@@ -326,7 +326,33 @@ decision, and **why**. The current state of each key decision is summarized in
       bypass it.
     - **Why:** To follow the rules set for everybody, without standing in the maintainer's own way
       for small, low-impact changes.
-    - **Affects:** [Plan §11 (Rules for the implementing agent)](./01-Plan.md#11-rules-for-the-implementing-agent); [CONTRIBUTING (Commits and pull requests)](../CONTRIBUTING.md#commits-and-pull-requests); [CONTRIBUTING (Repository settings)](../CONTRIBUTING.md#repository-settings-maintainer); [Copilot instructions](../.github/copilot-instructions.md).
+    - **Affects:** [Plan §11 (Rules for the implementing agent)](./01-Plan.md#11-rules-for-the-implementing-agent); [CONTRIBUTING (Commits and pull requests)](../CONTRIBUTING.md#commits-and-pull-requests); CONTRIBUTING (Repository settings, since removed by [4.19](#419-no-repository-settings-checklist-in-contributing)); [Copilot instructions](../.github/copilot-instructions.md).
+
+#### 3.11 Public repository and Google Play app identity
+- **Date:** 2026-12-26
+- **Origin:** Owner request: make the repository public now rather than at the first Google Play
+  release, if the app's store name and domain can be reserved first so that bots can't take them.
+- **Questions:**
+  - Which key signs the app on Google Play?
+    - **Options:**
+      - The owner's own release key, enrolled as the Play App Signing key
+      - A Google-generated key
+    - **Decision:** The owner's own release key, created in Phase 2 and enrolled as the Play App
+      Signing key. APKs from Google Play, GitHub Releases, and F-Droid share one signature, so
+      users can switch between them without reinstalling.
+    - **Why:** To make sure the app isn't limited to the Play Store, keeping it freely available.
+    - **Affects:** [Plan §9, Phase 2](./01-Plan.md#phase-2-dev-container--flutter-scaffold); [Plan §9, Phase 5](./01-Plan.md#phase-5-poc-slice-word-practice-loop--v010-poc).
+- **Resulting Decisions:**
+  - **Decision:** The repository is public from now on.
+  - **Why:** The squatting risk doesn't depend on the repository's visibility: Google Play app
+    titles aren't unique, so there is no name to take, and the project needs no domain. Keeping
+    the repository private would conflict with the Always FOSS and Always Transparent principles.
+  - **Decision:** The application ID is claimed early: in Phase 2, the owner opens a Google Play
+    developer account and uploads the first build to the internal testing track, which reserves
+    the ID permanently.
+  - **Why:** The application ID is the app's only unique, permanent identity on Google Play, and
+    claiming it guards against squatting.
+  - **Affects:** [Plan §9, Phase 2](./01-Plan.md#phase-2-dev-container--flutter-scaffold).
 
 ### 4. Documentation & Decision Process
 
@@ -577,6 +603,19 @@ decision, and **why**. The current state of each key decision is summarized in
       confirm it follows the doc's format.
     - **Why:** To prevent the document getting out of alignment.
     - **Affects:** [This log's rules](#rules); [Plan §7.4 (CI/CD & governance automation)](./01-Plan.md#74-cicd--governance-automation-github-actions); [Plan §11 (Rules for the implementing agent)](./01-Plan.md#11-rules-for-the-implementing-agent); [Copilot instructions](../.github/copilot-instructions.md); [CONTRIBUTING (Documentation conventions)](../CONTRIBUTING.md#documentation-conventions).
+
+#### 4.19 No repository settings checklist in CONTRIBUTING
+- **Date:** 2026-12-26
+- **Origin:** Owner request: remove the repository settings section from CONTRIBUTING, since it
+  doesn't interest external contributors.
+- **Resulting Decisions:**
+  - **Decision:** CONTRIBUTING no longer has a checklist of the GitHub repository settings, and no
+    maintainer doc replaces it. The plan keeps the intended settings (§7.4 and Phase 0), and this
+    log keeps the reasons for them.
+  - **Why:** They don't interest external contributors, and since the repository is public,
+    GitHub already shows the active rules on every pull request and on the repository's rules
+    page; a copy in the docs only drifts.
+  - **Affects:** [CONTRIBUTING](../CONTRIBUTING.md); [Plan §9, Phase 0](./01-Plan.md#phase-0-repository-bootstrap--documentation-no-app-code).
 
 ### 5. POC
 
