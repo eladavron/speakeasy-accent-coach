@@ -1,0 +1,41 @@
+# SPDX-FileCopyrightText: 2026 Elad Avron
+# SPDX-License-Identifier: GPL-3.0-or-later WITH LicenseRef-AppStore-Exception
+
+[project]
+name = "speakeasy-tools"
+version = "0.1.0"
+description = "Maintainer tooling for SpeakEasy: Accent Coach (CI checks, content, models, evaluation)."
+requires-python = ">=3.14"
+dependencies = []
+
+[project.scripts]
+speakeasy-ci = "speakeasy_tools.ci.__main__:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "reuse>=6.3.0",
+    "ruff>=0.17.8",
+]
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-root = ""
+
+[tool.ruff]
+line-length = 100
+target-version = "py314"
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "B", "UP", "SIM", "RUF", "PL", "PT", "ERA", "T20"]
+ignore = ["PLR2004"]
+
+[tool.ruff.lint.per-file-ignores]
+# The command-line entry point reports results on stdout by design.
+"speakeasy_tools/ci/__main__.py" = ["T201"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
