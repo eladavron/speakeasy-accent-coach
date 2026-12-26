@@ -33,7 +33,8 @@ app in `app/`, Python maintainer tooling in `tools/`, docs in `docs/`). Read
   (`GPL-3.0-or-later WITH LicenseRef-AppStore-Exception`) or a `REUSE.toml` entry.
 - Each pull request covers one topic and is squash-merged; its title follows Conventional Commits,
   since it becomes the commit message on `main`. Phase and code work always goes through a pull
-  request; only the owner pushes small, low-impact changes directly. Commits include the
+  request; small, low-impact changes (such as docs-only fixes) are pushed directly to `main`, by
+  the owner or by an agent working for them, one topic per commit. Commits include the
   `Co-authored-by: Copilot` trailer. Never commit secrets or large model binaries.
 
 ## Reviewing
