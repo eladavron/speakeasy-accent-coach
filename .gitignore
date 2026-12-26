@@ -1,0 +1,45 @@
+# SPDX-FileCopyrightText: 2026 Elad Avron
+# SPDX-License-Identifier: GPL-3.0-or-later WITH LicenseRef-AppStore-Exception
+
+# OS and editors
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.idea/
+*.iml
+.vscode/
+
+# Flutter / Dart
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+build/
+coverage/
+
+# Android
+.gradle/
+local.properties
+captures/
+.cxx/
+.externalNativeBuild/
+*.jks
+*.keystore
+key.properties
+**/android/app/debug/
+**/android/app/profile/
+**/android/app/release/
+
+# Linux desktop
+**/linux/flutter/ephemeral/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/

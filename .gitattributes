@@ -1,0 +1,27 @@
+# SPDX-FileCopyrightText: 2026 Elad Avron
+# SPDX-License-Identifier: GPL-3.0-or-later WITH LicenseRef-AppStore-Exception
+
+# Normalize text files to LF in the repository and working tree on every platform.
+* text=auto eol=lf
+
+# Windows scripts need CRLF.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# Binary assets (Git LFS is not needed yet: bundled assets are small).
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.wav binary
+*.ogg binary
+*.mp3 binary
+*.onnx binary
+*.bin binary
+*.jar binary
+*.so binary
+*.ttf binary
+*.otf binary
