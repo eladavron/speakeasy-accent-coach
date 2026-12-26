@@ -3,6 +3,7 @@
 
 from pathlib import Path
 
+import pytest
 from conftest import MakeRepo
 
 from speakeasy_tools.ci.docs import check_docs
@@ -94,3 +95,75 @@ def test_toc_mismatches_are_reported(make_repo: MakeRepo) -> None:
         "docs/01-Plan.md:6: entry matches no heading at its position: - [2. Stages](#2-phases)",
         'docs/Glossary.md:1: main doc has no "## Table of contents" section',
     ]
+
+
+VALID_LOG = """\
+# Decision Log
+
+## Table of contents
+
+- [Decisions](#decisions)
+  - [1. Product](#1-product)
+
+## Decisions
+
+### 1. Product
+
+#### 1.1 Pass rule
+- **Date:** 2026-12-19
+- **Origin:** Agent question
+- **Questions:**
+  - How is "good enough" decided, in a question long enough
+    to wrap?
+    - **Options:**
+      - Word score and phoneme floor
+      - Word score only
+    - **Decision:** Word score and phoneme floor.
+    - **Why:** It matches intuition.
+  - Should it be configurable?
+    - **Decision:** Yes.
+    - **Why:** No reason recorded.
+    - **Affects:** [Decisions](#decisions).
+- **Resulting Decisions:**
+  - **Decision:** A.
+  - **Why:** B.
+  - **Decision:** C.
+  - **Why:** D.
+  - **Affects:** [Decisions](#decisions).
+"""
+
+
+def test_valid_decision_log_passes(make_repo: MakeRepo) -> None:
+    root = make_repo({"docs/02-Decisions.md": VALID_LOG})
+    assert _check(root) == []
+
+
+@pytest.mark.parametrize(
+    ("old", "new", "finding"),
+    [
+        (
+            "    - **Options:**\n      - Word score and phoneme floor\n      - Word score only\n",
+            "  - **Options:**\n    - Word score and phoneme floor\n    - Word score only\n",
+            "18: **Options:** is not where the entry format puts it",
+        ),
+        ("    to wrap?", "  to wrap?", "17: wrapped line is not indented under its list item"),
+        (
+            "    - **Why:** No reason recorded.\n",
+            "",
+            "23: question needs [Options,] Decision, Why[, Affects], in that order; "
+            "found: Decision, Affects",
+        ),
+        (
+            "- **Origin:** Agent question\n",
+            "",
+            "12: entry needs Date, Origin, then Questions and/or Resulting Decisions; "
+            "found: Date, Questions, Resulting Decisions",
+        ),
+    ],
+    ids=["flattened-question", "unindented-wrap", "missing-why", "missing-origin"],
+)
+def test_decision_log_entry_format_violations_are_reported(
+    make_repo: MakeRepo, old: str, new: str, finding: str
+) -> None:
+    root = make_repo({"docs/02-Decisions.md": VALID_LOG.replace(old, new)})
+    assert _check(root) == [f"docs/02-Decisions.md:{finding}"]

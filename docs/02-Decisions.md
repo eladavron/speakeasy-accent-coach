@@ -47,6 +47,7 @@ decision, and **why**. The current state of each key decision is summarized in
   `~~old decision~~ Superseded by [N.M](#anchor).` If every decision in an entry is superseded,
   its title is struck through too.
 - Keep the **Table of contents** (sections and categories) current whenever they change.
+- Every entry follows the [entry format](#entry-format); the docs integrity check enforces it.
 
 ## Entry format
 
@@ -223,16 +224,16 @@ decision, and **why**. The current state of each key decision is summarized in
 - **Origin:** Agent question
 - **Questions:**
   - Who holds the copyright named in SPDX headers and the license files?
-  - **Options:**
-    - Elad Avron, with each contributor holding the copyright on their own contributions
-    - A collective "The SpeakEasy: Accent Coach contributors"
-  - **Decision:** Files the owner authors carry `SPDX-FileCopyrightText: 2026 Elad Avron`.
-    Contributors keep the copyright on their contributions, add their own
-    `SPDX-FileCopyrightText` line to files they substantially change, and contribute under the
-    project license (inbound = outbound, no CLA).
-  - **Why:** Everyone who contributes should be named and be a real owner of their
-    contribution, which also makes monetization attempts harder.
-  - **Affects:** [CONTRIBUTING (Licensing and copyright)](../CONTRIBUTING.md#licensing-and-copyright); [LICENSE-ADDITIONAL-PERMISSIONS.md](../LICENSE-ADDITIONAL-PERMISSIONS.md).
+    - **Options:**
+      - Elad Avron, with each contributor holding the copyright on their own contributions
+      - A collective "The SpeakEasy: Accent Coach contributors"
+    - **Decision:** Files the owner authors carry `SPDX-FileCopyrightText: 2026 Elad Avron`.
+      Contributors keep the copyright on their contributions, add their own
+      `SPDX-FileCopyrightText` line to files they substantially change, and contribute under the
+      project license (inbound = outbound, no CLA).
+    - **Why:** Everyone who contributes should be named and be a real owner of their
+      contribution, which also makes monetization attempts harder.
+    - **Affects:** [CONTRIBUTING (Licensing and copyright)](../CONTRIBUTING.md#licensing-and-copyright); [LICENSE-ADDITIONAL-PERMISSIONS.md](../LICENSE-ADDITIONAL-PERMISSIONS.md).
 
 #### 3.6 Contributions outside the plan
 - **Date:** 2026-12-26
@@ -240,29 +241,29 @@ decision, and **why**. The current state of each key decision is summarized in
   through the plan.
 - **Questions:**
   - How should contributions outside the plan work?
-  - **Options:**
-    - Tiered: small changes go straight to a pull request, larger or architectural changes
-      start with an issue, and the roadmap stays phased in the plan
-    - Fully open: every change goes straight to a pull request
-    - Keep requiring every change to follow the plan's phases
-  - **Decision:** Tiered. Bug fixes, small features, docs, and content go straight to a pull
-    request. Larger or architectural changes (new dependencies, models, or datasets, network
-    access, or changes to the architecture or engine interfaces) are agreed on in an issue
-    first. Neither needs a plan entry. The maintainer's roadmap work stays phased in the plan.
-  - **Why:** The plan is for implementing the initial app. Requiring a plan for later features
-    and bug fixes adds too much friction and overhead and would discourage contributions.
-  - **Affects:** [CONTRIBUTING (Ground rules)](../CONTRIBUTING.md#ground-rules); [Copilot instructions](../.github/copilot-instructions.md); [Pull request template](../.github/PULL_REQUEST_TEMPLATE.md).
+    - **Options:**
+      - Tiered: small changes go straight to a pull request, larger or architectural changes
+        start with an issue, and the roadmap stays phased in the plan
+      - Fully open: every change goes straight to a pull request
+      - Keep requiring every change to follow the plan's phases
+    - **Decision:** Tiered. Bug fixes, small features, docs, and content go straight to a pull
+      request. Larger or architectural changes (new dependencies, models, or datasets, network
+      access, or changes to the architecture or engine interfaces) are agreed on in an issue
+      first. Neither needs a plan entry. The maintainer's roadmap work stays phased in the plan.
+    - **Why:** The plan is for implementing the initial app. Requiring a plan for later features
+      and bug fixes adds too much friction and overhead and would discourage contributions.
+    - **Affects:** [CONTRIBUTING (Ground rules)](../CONTRIBUTING.md#ground-rules); [Copilot instructions](../.github/copilot-instructions.md); [Pull request template](../.github/PULL_REQUEST_TEMPLATE.md).
 
 #### 3.7 Free-of-charge condition on the App Store permission
 - **Date:** 2026-12-26
 - **Origin:** Agent question
 - **Questions:**
   - Should the App Store permission (GPLv3 §7) only apply when the app is distributed free of
-  charge, with no ads, in-app purchases, or other paid features?
-  - **Decision:** Yes. The condition limits only the additional permission, not any right the
-    GPL grants, so selling copies outside app stores remains possible under the GPL itself.
-  - **Why:** To prevent monetization of the app as much as possible.
-  - **Affects:** [LICENSE-ADDITIONAL-PERMISSIONS.md](../LICENSE-ADDITIONAL-PERMISSIONS.md); [README (License)](../README.md#license). Extends [3.1](#31-hosting-and-license).
+    charge, with no ads, in-app purchases, or other paid features?
+    - **Decision:** Yes. The condition limits only the additional permission, not any right the
+      GPL grants, so selling copies outside app stores remains possible under the GPL itself.
+    - **Why:** To prevent monetization of the app as much as possible.
+    - **Affects:** [LICENSE-ADDITIONAL-PERMISSIONS.md](../LICENSE-ADDITIONAL-PERMISSIONS.md); [README (License)](../README.md#license). Extends [3.1](#31-hosting-and-license).
 
 #### 3.8 Junk-code detection beyond markers
 - **Date:** 2026-12-26
@@ -271,43 +272,43 @@ decision, and **why**. The current state of each key decision is summarized in
   check.
 - **Questions:**
   - How binding should the Copilot review be?
-  - **Options:**
-    - Automatic review; its comments must be resolved before merging
-    - Automatic review; a Copilot approval is required to merge
-    - Automatic review, advisory only
-  - **Decision:** Copilot automatically reviews every pull request to `main`, and the ruleset
-    requires conversation resolution before merging, so every finding must be fixed or
-    explicitly dismissed. Copilot's approval doesn't gate merges. The Copilot instructions get a
-    concrete junk-code checklist.
-  - **Why:** To better enforce the no-junk rule.
-  - **Affects:** [Plan §7.4 (CI/CD & governance automation)](./01-Plan.md#74-cicd--governance-automation-github-actions); [Plan §9, Phase 0](./01-Plan.md#phase-0-repository-bootstrap--documentation-no-app-code); [Copilot instructions](../.github/copilot-instructions.md); [CONTRIBUTING (Repository settings)](../CONTRIBUTING.md#repository-settings-maintainer).
+    - **Options:**
+      - Automatic review; its comments must be resolved before merging
+      - Automatic review; a Copilot approval is required to merge
+      - Automatic review, advisory only
+    - **Decision:** Copilot automatically reviews every pull request to `main`, and the ruleset
+      requires conversation resolution before merging, so every finding must be fixed or
+      explicitly dismissed. Copilot's approval doesn't gate merges. The Copilot instructions get a
+      concrete junk-code checklist.
+    - **Why:** To better enforce the no-junk rule.
+    - **Affects:** [Plan §7.4 (CI/CD & governance automation)](./01-Plan.md#74-cicd--governance-automation-github-actions); [Plan §9, Phase 0](./01-Plan.md#phase-0-repository-bootstrap--documentation-no-app-code); [Copilot instructions](../.github/copilot-instructions.md); [CONTRIBUTING (Repository settings)](../CONTRIBUTING.md#repository-settings-maintainer).
   - Should Copilot re-review every new push?
-  - **Decision:** Yes, "Review new pushes" is enabled.
-  - **Why:** To better enforce the no-junk rule.
-  - **Affects:** [CONTRIBUTING (Repository settings)](../CONTRIBUTING.md#repository-settings-maintainer).
+    - **Decision:** Yes, "Review new pushes" is enabled.
+    - **Why:** To better enforce the no-junk rule.
+    - **Affects:** [CONTRIBUTING (Repository settings)](../CONTRIBUTING.md#repository-settings-maintainer).
   - Should deterministic lints also catch mechanically recognizable junk?
-  - **Decision:** Yes: ruff's `ERA` (commented-out code) and `T20` (stray `print`) rules in
-    `tools/`, and the Dart analyzer's unused-code warnings and `avoid_print` in `app/`.
-  - **Why:** To better enforce the no-junk rule.
-  - **Affects:** [Plan §7.4 (CI/CD & governance automation)](./01-Plan.md#74-cicd--governance-automation-github-actions).
+    - **Decision:** Yes: ruff's `ERA` (commented-out code) and `T20` (stray `print`) rules in
+      `tools/`, and the Dart analyzer's unused-code warnings and `avoid_print` in `app/`.
+    - **Why:** To better enforce the no-junk rule.
+    - **Affects:** [Plan §7.4 (CI/CD & governance automation)](./01-Plan.md#74-cicd--governance-automation-github-actions).
 
 #### 3.9 One topic per pull request, squash-merged
 - **Date:** 2026-12-26
 - **Origin:** Owner request: keep commits separated by topic.
 - **Questions:**
   - Which merge policy should the project use?
-  - **Options:**
-    - Squash-and-merge only, with one topic per pull request
-    - Merge commits only, with one topic per commit and review fixes folded into the commits
-      they fix
-    - A hybrid with linear history: one-topic pull requests are squash-merged, and multi-topic
-      pull requests with clean topical commits are rebase-merged
-  - **Decision:** Squash-and-merge only. Each pull request covers one topic, and its
-    Conventional Commits title becomes the commit message on `main`. Commits inside a pull
-    request are free-form, so review fixes can be plain new commits.
-  - **Why:** Squash-and-merge with a single topic per pull request is the least friction: easy
-    to review, and easy to fix while in review.
-  - **Affects:** [Plan §11 (Rules for the implementing agent)](./01-Plan.md#11-rules-for-the-implementing-agent); [CONTRIBUTING (Commits and pull requests)](../CONTRIBUTING.md#commits-and-pull-requests); [CONTRIBUTING (Repository settings)](../CONTRIBUTING.md#repository-settings-maintainer); [Copilot instructions](../.github/copilot-instructions.md); [Pull request template](../.github/PULL_REQUEST_TEMPLATE.md).
+    - **Options:**
+      - Squash-and-merge only, with one topic per pull request
+      - Merge commits only, with one topic per commit and review fixes folded into the commits
+        they fix
+      - A hybrid with linear history: one-topic pull requests are squash-merged, and multi-topic
+        pull requests with clean topical commits are rebase-merged
+    - **Decision:** Squash-and-merge only. Each pull request covers one topic, and its
+      Conventional Commits title becomes the commit message on `main`. Commits inside a pull
+      request are free-form, so review fixes can be plain new commits.
+    - **Why:** Squash-and-merge with a single topic per pull request is the least friction: easy
+      to review, and easy to fix while in review.
+    - **Affects:** [Plan §11 (Rules for the implementing agent)](./01-Plan.md#11-rules-for-the-implementing-agent); [CONTRIBUTING (Commits and pull requests)](../CONTRIBUTING.md#commits-and-pull-requests); [CONTRIBUTING (Repository settings)](../CONTRIBUTING.md#repository-settings-maintainer); [Copilot instructions](../.github/copilot-instructions.md); [Pull request template](../.github/PULL_REQUEST_TEMPLATE.md).
 
 #### 3.10 Maintainer direct pushes
 - **Date:** 2026-12-26
@@ -315,17 +316,17 @@ decision, and **why**. The current state of each key decision is summarized in
   rules applying to external contributors.
 - **Questions:**
   - May the maintainer push directly to `main`?
-  - **Options:**
-    - Always, one topic per commit
-    - Small, low-impact changes directly; phase and code work through pull requests
-    - Never; the maintainer uses pull requests too
-  - **Decision:** The maintainer may push small, low-impact changes (such as docs-only fixes)
-    directly to `main`, one topic per commit. Phase and code work goes through pull requests, so
-    it gets Copilot review and CI before merging. The `main` ruleset lets the repository admin
-    bypass it.
-  - **Why:** To follow the rules set for everybody, without standing in the maintainer's own way
-    for small, low-impact changes.
-  - **Affects:** [Plan §11 (Rules for the implementing agent)](./01-Plan.md#11-rules-for-the-implementing-agent); [CONTRIBUTING (Commits and pull requests)](../CONTRIBUTING.md#commits-and-pull-requests); [CONTRIBUTING (Repository settings)](../CONTRIBUTING.md#repository-settings-maintainer); [Copilot instructions](../.github/copilot-instructions.md).
+    - **Options:**
+      - Always, one topic per commit
+      - Small, low-impact changes directly; phase and code work through pull requests
+      - Never; the maintainer uses pull requests too
+    - **Decision:** The maintainer may push small, low-impact changes (such as docs-only fixes)
+      directly to `main`, one topic per commit. Phase and code work goes through pull requests, so
+      it gets Copilot review and CI before merging. The `main` ruleset lets the repository admin
+      bypass it.
+    - **Why:** To follow the rules set for everybody, without standing in the maintainer's own way
+      for small, low-impact changes.
+    - **Affects:** [Plan §11 (Rules for the implementing agent)](./01-Plan.md#11-rules-for-the-implementing-agent); [CONTRIBUTING (Commits and pull requests)](../CONTRIBUTING.md#commits-and-pull-requests); [CONTRIBUTING (Repository settings)](../CONTRIBUTING.md#repository-settings-maintainer); [Copilot instructions](../.github/copilot-instructions.md).
 
 ### 4. Documentation & Decision Process
 
@@ -558,6 +559,24 @@ decision, and **why**. The current state of each key decision is summarized in
       come up again.
     - **Why:** To reduce decision-log spam with unneeded entries.
     - **Affects:** [This log's rules](#rules).
+
+#### 4.18 Enforced decision-log entry format
+- **Date:** 2026-12-26
+- **Origin:** Owner request: make sure decision-log entries can't drift from the entry format
+  again (an editing tool had flattened the nesting of entries 3.5–3.10).
+- **Questions:**
+  - How should the entry format be enforced?
+    - **Options:**
+      - A check in the docs integrity check
+      - Agent instructions only
+      - Both
+    - **Decision:** Both. The docs integrity check validates every decision-log entry against the
+      entry format: Date and Origin, then Questions and/or Resulting Decisions; Options, Decision,
+      Why, and Affects nested under the question they answer, in that order; and wrapped lines
+      indented under their list item. Agents re-read the resulting diff after editing a doc and
+      confirm it follows the doc's format.
+    - **Why:** To prevent the document getting out of alignment.
+    - **Affects:** [This log's rules](#rules); [Plan §7.4 (CI/CD & governance automation)](./01-Plan.md#74-cicd--governance-automation-github-actions); [Plan §11 (Rules for the implementing agent)](./01-Plan.md#11-rules-for-the-implementing-agent); [Copilot instructions](../.github/copilot-instructions.md); [CONTRIBUTING (Documentation conventions)](../CONTRIBUTING.md#documentation-conventions).
 
 ### 5. POC
 

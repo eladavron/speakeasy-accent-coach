@@ -27,6 +27,8 @@ app in `app/`, Python maintainer tooling in `tools/`, docs in `docs/`). Read
   following its rules.
 - Every main doc in `docs/` has a table of contents matching its headings. Keep links, anchors,
   and numbering intact and gap-free, and make sure docs render fully on GitHub.
+- After editing a doc, re-read the resulting diff and confirm it follows the doc's format, such as
+  the decision log's entry format. Editing tools can silently re-indent text.
 - Every file is REUSE-compliant: an SPDX header
   (`GPL-3.0-or-later WITH LicenseRef-AppStore-Exception`) or a `REUSE.toml` entry.
 - Each pull request covers one topic and is squash-merged; its title follows Conventional Commits,

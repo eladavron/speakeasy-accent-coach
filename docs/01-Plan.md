@@ -94,7 +94,7 @@ reason for each.
 | D9 | Contributor freedom | The WSL + dev container + Windows AVD stack is documented as *the maintainer's* setup and is **not required**. Nothing in the build or scripts assumes the container. | [Prompt 0.0](./prompts/0.0-Initial.md) |
 | D10 | Practice loop order | **Speak first:** no audio before the first attempt; the reference plays on failure or via the "Sound it for me" hint. See [§4.6](#46-practice-loop-poc-and-final-app-ux). | [1.2](./02-Decisions.md#12-practice-loop-order) |
 | D11 | Hardware | Recommended minimums, store-level enforcement, and runtime self-checks. See [§4.7](#47-hardware-requirements--device-support). | Plan rev 1 |
-| D12 | CI/CD & governance | Required PR checks, an automated principles guard, and a tag/manual release pipeline. See [§7.4](#74-cicd--governance-automation-github-actions). | [3.2](./02-Decisions.md#32-cicd-and-governance), [3.3](./02-Decisions.md#33-lean-ci-governance), [4.16](./02-Decisions.md#416-link-and-numbering-integrity) |
+| D12 | CI/CD & governance | Required PR checks, an automated principles guard, and a tag/manual release pipeline. See [§7.4](#74-cicd--governance-automation-github-actions). | [3.2](./02-Decisions.md#32-cicd-and-governance), [3.3](./02-Decisions.md#33-lean-ci-governance), [4.16](./02-Decisions.md#416-link-and-numbering-integrity), [4.18](./02-Decisions.md#418-enforced-decision-log-entry-format) |
 
 ---
 
@@ -507,7 +507,7 @@ Many of the principles can be checked mechanically:
 | Always FOSS: models and data | Every model manifest entry must have a license in the model-license allowlist (Apache-2.0, MIT, CC-BY-4.0, CC0, public domain, ...), plus attribution and sha256. |
 | Always local: no data leaves the device | (a) **Network import guard**: only files under `app/lib/model_store/` may import networking (`package:http`, `dart:io` `HttpClient`, sockets). (b) **Android permission allowlist**: the merged manifest may only contain `RECORD_AUDIO` and `INTERNET` (the latter used solely for model download). |
 | Always Transparent: licensing | `reuse lint` (FSFE REUSE spec). Every file has an SPDX license header or a `REUSE.toml` entry. |
-| Always Transparent: docs integrity | A `tools/ci` docs check: every relative link and `#anchor` in `docs/` resolves (using GitHub's heading-anchor algorithm), numbered sections and decision-log entries have no gaps, and each main doc's table of contents matches its headings. |
+| Always Transparent: docs integrity | A `tools/ci` docs check: every relative link and `#anchor` in `docs/` resolves (using GitHub's heading-anchor algorithm), numbered sections and decision-log entries have no gaps, each main doc's table of contents matches its headings, and every decision-log entry follows the log's entry format (questions with their options, decision, why, and affects nested under them, in order). |
 | No junk or temporary code | Scan for `TODO`/`FIXME`/`HACK`/`XXX` (disallowed) and for `TEMPORARY(` markers, which must reference an approval (`TEMPORARY(approved: decision N.M)`). Lints for mechanically recognizable junk: ruff `ERA` (commented-out code) and `T20` (stray `print`) in `tools/`; the Dart analyzer's unused-code warnings and `avoid_print` (from `flutter_lints`) in `app/`. |
 | Secrets | `gitleaks` scan, plus GitHub secret scanning / push protection enabled in repo settings. |
 
@@ -792,6 +792,9 @@ and the owner's review before the next one starts.
 - **Link and numbering integrity:** whenever a heading or entry is renamed, renumbered, moved, or
   removed, update every link to it across `docs/`, and keep numbering gap-free. The docs integrity
   check (§7.4) enforces this.
+- **Verify doc edits:** after editing a doc, re-read the resulting diff and confirm it follows the
+  doc's format, such as the decision log's [entry format](./02-Decisions.md#entry-format). Editing
+  tools can silently re-indent text. The docs integrity check (§7.4) enforces the entry format.
 - All documents must render fully on **GitHub** first (GitHub Flavored Markdown, GitHub's math and
   Mermaid support). Extra support for specific editors such as VS Code is optional but allowed,
   and never at the expense of GitHub rendering.
@@ -820,3 +823,4 @@ and the owner's review before the next one starts.
 | 3 | 2026-12-26 | Python for `tools/` raised from 3.12 to 3.14 (decision 2.4; §6, §7.1, §7.3). |
 | 4 | 2026-12-26 | Junk-code detection beyond markers: automatic Copilot code review with required conversation resolution, a junk-code checklist for reviewers, and junk-code lints (decision 3.8; §7.4, §9 Phase 0). |
 | 5 | 2026-12-26 | One topic per pull request, squash-merged, with a Conventional Commits title; phase and code work always goes through a pull request, and only small changes are pushed directly (decisions 3.9, 3.10; §11). |
+| 6 | 2026-12-26 | The docs integrity check enforces the decision log's entry format, and agents verify their doc edits against the doc's format (decision 4.18; §7.4, §11). |
