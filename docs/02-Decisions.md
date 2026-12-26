@@ -354,6 +354,21 @@ decision, and **why**. The current state of each key decision is summarized in
     claiming it guards against squatting.
   - **Affects:** [Plan §9, Phase 2](./01-Plan.md#phase-2-dev-container--flutter-scaffold).
 
+#### 3.12 Application ID
+- **Date:** 2026-12-26
+- **Origin:** Owner request: base the application ID on the owner's domain, `eladavron.com`,
+  instead of `io.github.eladavron`.
+- **Questions:**
+  - Which application ID does the app use?
+    - **Options:**
+      - `com.eladavron.speakeasy`
+      - `com.eladavron.speakeasy_accent_coach`
+      - `io.github.eladavron.speakeasy_accent_coach`
+    - **Decision:** `com.eladavron.speakeasy`. The Flutter project, and so its Dart package, is
+      named `speakeasy`, so `flutter create` generates this ID for Android and Linux.
+    - **Why:** To match the owner's personal domain name.
+    - **Affects:** [Plan §5 (Repository layout)](./01-Plan.md#5-repository-layout-target-for-the-poc); [Plan §9, Phase 2](./01-Plan.md#phase-2-dev-container--flutter-scaffold).
+
 ### 4. Documentation & Decision Process
 
 #### 4.1 Diagrams

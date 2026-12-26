@@ -385,7 +385,7 @@ speakeasy-accent-coach/
 │   ├── dev-setup.md              # maintainer stack (WSL/devcontainer/Windows AVD) + generic alternatives
 │   ├── manual-test-checklist.md  # live E2E checks on AVD + Linux
 │   └── prompts/N.M-<Name>.md     # major prompts (N = phase, M = order within phase)
-├── app/                          # Flutter app, package `speakeasy_accent_coach`
+├── app/                          # Flutter app, package `speakeasy`
 │   ├── pubspec.yaml              # environment.flutter pins the SDK version (single source of truth)
 │   ├── analysis_options.yaml
 │   ├── assets/{models/manifest.json, models/vad/, models/zipa-small/, g2p/en-US/, content/en-US/}
@@ -634,10 +634,10 @@ and the owner's review before the next one starts.
 ### Phase 2: Dev container & Flutter scaffold
 1. `.devcontainer/` per §7.1, and `docs/dev-setup.md` per §7.2. Verify: container builds,
    `adb devices` sees the Windows AVD, and `flutter doctor` is clean for Android and Linux.
-2. `flutter create --platforms=android,linux --org io.github.eladavron --project-name speakeasy_accent_coach app`.
-   **The application ID `io.github.eladavron.speakeasy_accent_coach` is permanent once published,
-   so the owner confirms it.** Remove the template counter code. Pin the Flutter version in the
-   pubspec. Set Android minSdk and compileSdk per the S1 findings.
+2. `flutter create --platforms=android,linux --org com.eladavron --project-name speakeasy app`.
+   **The application ID `com.eladavron.speakeasy` (decision 3.12) is permanent once published.**
+   Remove the template counter code. Pin the Flutter version in the pubspec. Set Android minSdk
+   and compileSdk per the S1 findings.
 3. **Claim the application ID on Google Play.** The owner opens a Google Play developer account,
    creates the release signing keystore, and uploads the first build, signed with it, to the
    internal testing track, enrolling the keystore as the Play App Signing key. This reserves the
@@ -831,3 +831,4 @@ and the owner's review before the next one starts.
 | 6 | 2026-12-26 | The docs integrity check enforces the decision log's entry format, and agents verify their doc edits against the doc's format (decision 4.18; §7.4, §11). |
 | 7 | 2026-12-26 | The application ID is claimed on Google Play in Phase 2, with the owner's release signing key, created then and shared by every distribution channel. CONTRIBUTING no longer has a checklist of the repository settings, which the plan still specifies (decisions 3.11, 4.19; §9 Phases 0, 2, and 5). |
 | 8 | 2026-12-26 | Whenever an agent asks the owner why, it says which question the "why" is about (decision 4.20; §11). |
+| 9 | 2026-12-26 | The application ID is `com.eladavron.speakeasy`, and the Flutter package is `speakeasy` (decision 3.12; §5, §9 Phase 2). |
