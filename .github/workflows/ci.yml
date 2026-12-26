@@ -1,0 +1,27 @@
+# SPDX-FileCopyrightText: 2026 Elad Avron
+# SPDX-License-Identifier: GPL-3.0-or-later WITH LicenseRef-AppStore-Exception
+
+# Tests and linters. Every job runs the same commands contributors run locally (CONTRIBUTING.md).
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  tools:
+    name: tools
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - run: uv sync --locked --project tools
+      - run: uv run --locked --project tools ruff check tools
+      - run: uv run --locked --project tools ruff format --check tools
+      - run: uv run --locked --project tools pytest tools
