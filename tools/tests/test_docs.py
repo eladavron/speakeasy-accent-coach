@@ -117,10 +117,10 @@ VALID_LOG = """\
     to wrap?
     - **Options:**
       - Word score and phoneme floor
-      - Word score only
+      - **Score:** word score only
     - **Decision:** Word score and phoneme floor.
     - **Why:** It matches intuition.
-  - Should it be configurable?
+  - **Configuration:** should it be configurable?
     - **Decision:** Yes.
     - **Why:** No reason recorded.
     - **Affects:** [Decisions](#decisions).
@@ -142,8 +142,10 @@ def test_valid_decision_log_passes(make_repo: MakeRepo) -> None:
     ("old", "new", "finding"),
     [
         (
-            "    - **Options:**\n      - Word score and phoneme floor\n      - Word score only\n",
-            "  - **Options:**\n    - Word score and phoneme floor\n    - Word score only\n",
+            "    - **Options:**\n      - Word score and phoneme floor\n"
+            "      - **Score:** word score only\n",
+            "  - **Options:**\n    - Word score and phoneme floor\n"
+            "    - **Score:** word score only\n",
             "18: **Options:** is not where the entry format puts it",
         ),
         ("    to wrap?", "  to wrap?", "17: wrapped line is not indented under its list item"),

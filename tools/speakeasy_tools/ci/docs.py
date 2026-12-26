@@ -34,9 +34,11 @@ _EXTERNAL_RE = re.compile(r"^(?:[a-zA-Z][a-zA-Z0-9+.-]*:|//)")
 
 DECISION_LOG = "docs/02-Decisions.md"
 DECISIONS_TITLE = "Decisions"
-_ENTRY_ITEM_RE = re.compile(r"^(?P<indent> *)- (?:\*\*(?P<label>[^*]+):\*\*)?")
 _ENTRY_SECTIONS = ("Date", "Origin", "Questions", "Resulting Decisions")
 _DECISION_FIELDS = ("Options", "Decision", "Why", "Affects")
+_ENTRY_ITEM_RE = re.compile(
+    rf"^(?P<indent> *)- (?:\*\*(?P<label>{'|'.join(_ENTRY_SECTIONS + _DECISION_FIELDS)}):\*\*)?"
+)
 _ENTRY_SECTIONS_RE = re.compile(
     r"Date Origin (Questions (Resulting Decisions )?|Resulting Decisions )"
 )
