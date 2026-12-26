@@ -433,7 +433,7 @@ changes in the revision history.
 | State | `flutter_riverpod` | latest stable 3.x |
 | Misc | `path_provider`, `shared_preferences`, `http`, `crypto`, `archive` | latest stable |
 | Lints | `flutter_lints` (+ stricter rules) | latest |
-| Python | Python / uv / numpy / onnxruntime / kaldi-native-fbank / scikit-learn / datasets / pyyaml / pytest / ruff | 3.12 / latest |
+| Python | Python / uv / numpy / onnxruntime / kaldi-native-fbank / scikit-learn / datasets / pyyaml / pytest / ruff | 3.14 / latest |
 | Models | ZIPA-small CR-CTC INT8, Kokoro INT8 (S3), Silero VAD | pinned by sha256 in manifest |
 
 Torch is not needed for the reference implementations (numpy + ORT). If any model export becomes
@@ -446,8 +446,9 @@ necessary it goes in `tools/models/` with CPU-only torch as an optional extra.
 ### 7.1 Dev container (`.devcontainer/`)
 - **Base:** Ubuntu 24.04. Non-root `vscode` user with UID/GID matching the WSL user.
 - **Install:** git, curl, unzip, xz-utils, zip, clang, cmake, ninja-build, pkg-config,
-  libgtk-3-dev, liblzma-dev, libstdc++-dev, libpulse (WSLg audio), openjdk-17-jdk, python3.12,
-  and `uv`.
+  libgtk-3-dev, liblzma-dev, libstdc++-dev, libpulse (WSLg audio), openjdk-17-jdk, and `uv`.
+  Python 3.14 is installed through `uv python install`, at the version in `tools/.python-version`
+  (Ubuntu 24.04 ships only 3.12).
 - **Flutter:** cloned at the version read from `app/pubspec.yaml` `environment.flutter` (the
   Dockerfile `COPY`s it as the single source of truth).
 - **Android SDK:** cmdline-tools, `platforms;android-36`, matching build-tools, the NDK and CMake
@@ -481,7 +482,7 @@ necessary it goes in `tools/models/` with CPU-only torch as an optional extra.
 
 ### 7.3 Contributor-agnostic guarantees
 - Plain `flutter` and `uv`/`pip` commands only. No container-only paths or scripts.
-- The README lists generic prerequisites (Flutter, Android SDK, Python 3.12) and points to
+- The README lists generic prerequisites (Flutter, Android SDK, Python 3.14) and points to
   `dev-setup.md` for the maintainer's stack as one option.
 
 ### 7.4 CI/CD & governance automation (GitHub Actions)
@@ -507,16 +508,20 @@ Many of the principles can be checked mechanically:
 | Always local: no data leaves the device | (a) **Network import guard**: only files under `app/lib/model_store/` may import networking (`package:http`, `dart:io` `HttpClient`, sockets). (b) **Android permission allowlist**: the merged manifest may only contain `RECORD_AUDIO` and `INTERNET` (the latter used solely for model download). |
 | Always Transparent: licensing | `reuse lint` (FSFE REUSE spec). Every file has an SPDX license header or a `REUSE.toml` entry. |
 | Always Transparent: docs integrity | A `tools/ci` docs check: every relative link and `#anchor` in `docs/` resolves (using GitHub's heading-anchor algorithm), numbered sections and decision-log entries have no gaps, and each main doc's table of contents matches its headings. |
-| No junk or temporary code | Scan for `TODO`/`FIXME`/`HACK`/`XXX` (disallowed) and for `TEMPORARY(` markers, which must reference an approval (`TEMPORARY(approved: decision N.M)`). |
+| No junk or temporary code | Scan for `TODO`/`FIXME`/`HACK`/`XXX` (disallowed) and for `TEMPORARY(` markers, which must reference an approval (`TEMPORARY(approved: decision N.M)`). Lints for mechanically recognizable junk: ruff `ERA` (commented-out code) and `T20` (stray `print`) in `tools/`; the Dart analyzer's unused-code warnings and `avoid_print` (from `flutter_lints`) in `app/`. |
 | Secrets | `gitleaks` scan, plus GitHub secret scanning / push protection enabled in repo settings. |
 
 **What can't be fully automated**, such as whether code is "junk" or a design honors the
 principles, is covered by:
 - A **PR template** with a principles checklist (FOSS, local-only, no temporary code, docs
   updated, tests added).
-- `.github/copilot-instructions.md`, which states the principles and rules so AI-assisted
-  reviews and coding agents apply them. This is advisory and non-blocking; the owner is the final
-  reviewer.
+- `.github/copilot-instructions.md`, which states the principles and rules, including a concrete
+  junk-code checklist, so AI-assisted reviews and coding agents apply them.
+- **Automatic Copilot code review** of every pull request to `main` and every new push to it,
+  configured with a repository ruleset that also **requires conversation resolution before
+  merging**. Every Copilot finding must be fixed or explicitly dismissed; Copilot's verdict itself
+  doesn't gate merges, because LLM reviews can miss junk and flag false positives. The owner is the
+  final reviewer.
 
 **Release pipeline (`.github/workflows/release.yml`):**
 - **Trigger:** push of a `v*` tag (for example `v0.1.0-poc`), or `workflow_dispatch` (manual; can
@@ -597,7 +602,8 @@ and the owner's review before the next one starts.
    - SPDX headers / `REUSE.toml`.
    - GitHub Milestones for Phases 0–5.
    - Repo settings to apply manually (documented): branch protection on `main` with required
-     checks, secret scanning, and push protection.
+     checks, automatic Copilot code review with required conversation resolution (a ruleset),
+     secret scanning, and push protection.
 7. The first commit and push happen **after the owner approves** the Phase 0 files.
 
 ### Phase 1: Feasibility spikes (throwaway `spike/*` branches, never merged)
@@ -798,7 +804,10 @@ and the owner's review before the next one starts.
   iterative follow-up prompts are not recorded.
 - Detailed planning for a post-POC roadmap item is added inline to this plan as a new phase (with a
   revision entry), never as a separate plan file.
-- Commits include the `Co-authored-by: Copilot` trailer. Never commit secrets or model binaries
+- Each pull request covers one topic and is squash-merged; its title follows Conventional Commits,
+  since it becomes the commit message on `main`. Phase and code work always goes through a pull
+  request; only small, low-impact changes are pushed directly to `main`, one topic per commit.
+  Commits include the `Co-authored-by: Copilot` trailer. Never commit secrets or model binaries
   larger than the bundled small assets.
 
 ---
@@ -808,3 +817,6 @@ and the owner's review before the next one starts.
 |---|---|---|
 | 1 | 2026-12-19 | Initial plan, reviewed and approved by the owner (decisions 1.1–5.2). |
 | 2 | 2026-12-26 | Pronunciation hints added to the post-POC roadmap in three stages (sound-level, stress and length, articulation quality), with intonation hints in the passages tier (decision 1.3; §9 roadmap, §10). |
+| 3 | 2026-12-26 | Python for `tools/` raised from 3.12 to 3.14 (decision 2.4; §6, §7.1, §7.3). |
+| 4 | 2026-12-26 | Junk-code detection beyond markers: automatic Copilot code review with required conversation resolution, a junk-code checklist for reviewers, and junk-code lints (decision 3.8; §7.4, §9 Phase 0). |
+| 5 | 2026-12-26 | One topic per pull request, squash-merged, with a Conventional Commits title; phase and code work always goes through a pull request, and only small changes are pushed directly (decisions 3.9, 3.10; §11). |
