@@ -10,14 +10,16 @@
   extend their parent section's number.
 - Each main doc must have a "Table of contents" section listing exactly its level-2 and level-3
   headings, in order, nested by two spaces per level, with matching text and anchors.
-- Each decision-log entry must follow the log's entry format: Date and Origin, then Questions
-  and/or Resulting Decisions, with Options, Decision, Why, and Affects nested under the question
-  they answer, in that order, and wrapped lines indented under their list item.
+- Each decision-log entry (a level-4 heading; the Decisions section holds only category and entry
+  headings) must follow the log's entry format: Date and Origin, then Questions and/or Resulting
+  Decisions, with Options, Decision, Why, and Affects nested under the question they answer, in
+  that order, and wrapped lines indented under their list item.
 """
 
 import difflib
 import posixpath
 import re
+from itertools import takewhile
 from pathlib import Path, PurePosixPath
 from urllib.parse import unquote
 
@@ -35,7 +37,9 @@ DECISIONS_TITLE = "Decisions"
 _ENTRY_ITEM_RE = re.compile(r"^(?P<indent> *)- (?:\*\*(?P<label>[^*]+):\*\*)?")
 _ENTRY_SECTIONS = ("Date", "Origin", "Questions", "Resulting Decisions")
 _DECISION_FIELDS = ("Options", "Decision", "Why", "Affects")
-_ENTRY_SECTIONS_RE = re.compile(r"Date Origin (Questions )?(Resulting Decisions )?")
+_ENTRY_SECTIONS_RE = re.compile(
+    r"Date Origin (Questions (Resulting Decisions )?|Resulting Decisions )"
+)
 _QUESTION_FIELDS_RE = re.compile(r"(Options )?Decision Why (Affects )?")
 _RESULTING_FIELDS_RE = re.compile(r"(Decision Why (Affects )?)+")
 
@@ -181,12 +185,24 @@ def _check_decision_log(path: str, doc: Document) -> list[Finding]:
     start = next((h.line for h in doc.headings if h.level == 2 and h.text == DECISIONS_TITLE), None)
     if start is None:
         return [Finding(path, 1, f'decision log has no "## {DECISIONS_TITLE}" section')]
-    headings = [h for h in doc.headings if h.line > start]
+    headings = list(takewhile(lambda h: h.level > 2, (h for h in doc.headings if h.line > start)))
+    section_end = next(
+        (h.line for h in doc.headings if h.line > start and h.level <= 2), len(doc.lines) + 1
+    )
     findings: list[Finding] = []
     for index, heading in enumerate(headings):
-        if heading.level != 4:
+        if heading.level == 3:
             continue
-        end = headings[index + 1].line if index + 1 < len(headings) else len(doc.lines) + 1
+        if heading.level != 4:
+            findings.append(
+                Finding(
+                    path,
+                    heading.line,
+                    f'"{heading.text}" must be a category (###) or an entry (####) heading',
+                )
+            )
+            continue
+        end = headings[index + 1].line if index + 1 < len(headings) else section_end
         finding = _check_entry(path, doc.lines, heading, end)
         if finding is not None:
             findings.append(finding)
@@ -221,6 +237,8 @@ def _check_entry(path: str, lines: list[str], heading: Heading, end: int) -> Fin
             "entry needs Date, Origin, then Questions and/or Resulting Decisions; "
             f"found: {', '.join(sections) or 'nothing'}",
         )
+    if "Questions" in sections and not any(kind == "question" for _, kind, _ in groups):
+        return Finding(path, heading.line, "entry's Questions section has no question")
     for number, kind, fields in groups:
         pattern = _QUESTION_FIELDS_RE if kind == "question" else _RESULTING_FIELDS_RE
         if not pattern.fullmatch(_sequence(fields)):

@@ -159,8 +159,34 @@ def test_valid_decision_log_passes(make_repo: MakeRepo) -> None:
             "12: entry needs Date, Origin, then Questions and/or Resulting Decisions; "
             "found: Date, Questions, Resulting Decisions",
         ),
+        (
+            VALID_LOG[VALID_LOG.index("- **Questions:**") :],
+            "",
+            "12: entry needs Date, Origin, then Questions and/or Resulting Decisions; "
+            "found: Date, Origin",
+        ),
+        (
+            VALID_LOG[
+                VALID_LOG.index("  - How is") : VALID_LOG.index("- **Resulting Decisions:**")
+            ],
+            "",
+            "12: entry's Questions section has no question",
+        ),
+        (
+            "#### 1.1 Pass rule",
+            "##### 1.1 Pass rule",
+            '12: "1.1 Pass rule" must be a category (###) or an entry (####) heading',
+        ),
     ],
-    ids=["flattened-question", "unindented-wrap", "missing-why", "missing-origin"],
+    ids=[
+        "flattened-question",
+        "unindented-wrap",
+        "missing-why",
+        "missing-origin",
+        "no-decisions",
+        "empty-questions",
+        "wrong-heading-level",
+    ],
 )
 def test_decision_log_entry_format_violations_are_reported(
     make_repo: MakeRepo, old: str, new: str, finding: str
