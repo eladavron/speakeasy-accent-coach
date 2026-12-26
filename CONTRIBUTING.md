@@ -37,7 +37,8 @@ transparent for the long run.
 - When a heading or entry is renamed, renumbered, moved, or removed, update every link to it.
   Numbering stays gap-free.
 - Docs must render fully on GitHub (GitHub Flavored Markdown, math, and Mermaid diagrams).
-- The docs integrity check enforces the tables of contents, links, anchors, and numbering.
+- The docs integrity check enforces the tables of contents, links, anchors, numbering, and the
+  decision log's [entry format](docs/02-Decisions.md#entry-format).
 
 ## Development setup
 
